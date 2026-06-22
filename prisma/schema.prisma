@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id            String          @id
+  document      String          @unique
+  balanceCents  Int             @default(0)
+  createdAt     DateTime        @default(now())
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id                String    @id
+  accountId         String
+  amountCents       Int
+  type              String
+  relatedAccountId  String?
+  createdAt         DateTime  @default(now())
+  account           Account   @relation(fields: [accountId], references: [id])
+}
